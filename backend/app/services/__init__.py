@@ -1,0 +1,4 @@
+"""Services module for AI Empathy Diary."""
+from app.services.ai_service import ai_service
+
+__all__ = ["ai_service"]

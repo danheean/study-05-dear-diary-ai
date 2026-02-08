@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  body {
+    @apply bg-cream-50 text-gray-800;
+    font-family: 'Noto Sans KR', 'Inter', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Noto Serif KR', 'Crimson Text', serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5e6d3;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffb5a7;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff9d8c;
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-shadow-warm {
+    text-shadow: 0 2px 4px rgba(255, 181, 167, 0.2);
+  }
+
+  .card-shadow-warm {
+    box-shadow: 0 4px 12px rgba(255, 181, 167, 0.15), 0 2px 4px rgba(255, 181, 167, 0.1);
+  }
+
+  .paper-texture {
+    background-image:
+      linear-gradient(90deg, rgba(245, 230, 211, 0.03) 1px, transparent 1px),
+      linear-gradient(rgba(245, 230, 211, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Animation classes */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  border: 3px solid rgba(255, 181, 167, 0.2);
+  border-top-color: #ffb5a7;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  @apply outline-none ring-2 ring-peach-300 ring-offset-2 ring-offset-cream-50;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-duration: 200ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Disable transitions on animations */
+.animate-fade-in *,
+.animate-slide-up *,
+.loading-spinner * {
+  transition: none;
+}

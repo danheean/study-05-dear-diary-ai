@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(curl:*)",
+      "Bash(wc:*)",
+      "Bash(kill:*)",
+      "Bash(python3:*)",
+      "Bash(/tmp/performance_test.sh << 'EOF'\n#!/bin/bash\necho \"=== Performance Test: API Response Time ===\"\necho \"\"\necho \"Test 1: Analyze endpoint\"\ntime_output=$\\(curl -X POST http://localhost:8000/api/analyze \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\"text\":\"오늘 기분이 좋아요!\"}' \\\\\n  -w \"\\\\nTime: %{time_total}s\\\\n\" \\\\\n  -s -o /dev/null\\)\necho \"$time_output\"\necho \"\"\n\necho \"Test 2: Create entry\"\ntime_output=$\\(curl -X POST http://localhost:8000/api/entries \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\"text\":\"성능 테스트\",\"emotion\":\"평화\",\"ai_response\":\"테스트 응답\"}' \\\\\n  -w \"\\\\nTime: %{time_total}s\\\\n\" \\\\\n  -s -o /dev/null\\)\necho \"$time_output\"\necho \"\"\n\necho \"Test 3: Get entries\"\ntime_output=$\\(curl http://localhost:8000/api/entries \\\\\n  -w \"\\\\nTime: %{time_total}s\\\\n\" \\\\\n  -s -o /dev/null\\)\necho \"$time_output\"\nEOF)",
+      "Bash(/tmp/performance_test.sh:*)",
+      "Bash(for:*)",
+      "Bash(do echo \"Request $i:\")",
+      "Bash(done)",
+      "Bash(/tmp/e2e_create.json << 'EOF'\n{\n  \"text\": \"오늘 너무 행복한 일이 생겼어요!\",\n  \"emotion\": \"행복\",\n  \"ai_response\": \"당신의 감정을 나눠주셔서 감사합니다. 당신은 혼자가 아니에요. 항상 응원하고 있습니다.\"\n}\nEOF)",
+      "Bash(jq:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
